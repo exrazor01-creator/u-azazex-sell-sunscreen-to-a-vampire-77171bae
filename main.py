@@ -37,6 +37,10 @@ ENTRY = (
 assert 1 <= len(ENTRY) <= 199, f"entry is {len(ENTRY)} chars, must be 1-199"
 assert "\n" not in ENTRY, "entry must be a single line"
 assert ENTRY == ENTRY.strip(), "entry must not start or end with whitespace"
+# The brief's first criterion: the line must unmistakably sell sunscreen
+# (SPF) to a vampire (ash/dawn) — fail loudly if either side goes missing.
+assert "SPF" in ENTRY and ("ash" in ENTRY or "vampire" in ENTRY.lower()), \
+    "entry must name both the sunscreen and the vampire"
 
 
 def main() -> None:
